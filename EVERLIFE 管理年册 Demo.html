@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EVERLIFE 爱未来 · 2026 管理年册</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600;700;900&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --red:        #C41230;
+    --red-dark:   #8B0000;
+    --red-deeper: #5C0010;
+    --gold:       #C9A84C;
+    --gold-light: #E8C97A;
+    --ink:        #1A1010;
+    --off-white:  #FAF7F2;
+    --light-gray: #F0EBE3;
+  }
+
+  html, body {
+    width: 100%; height: 100%;
+    background: #1a1a1a;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    font-family: 'Noto Serif SC', serif;
+    overflow: hidden;
+  }
+
+  /* ── Stage ── */
+  #stage-wrap {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #stage {
+    width: 1920px;
+    height: 1080px;
+    transform-origin: top left;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ── Slides ── */
+  .slide {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s ease;
+  }
+  .slide.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  /* ════════════════════════════════
+     SLIDE 1 — COVER
+  ════════════════════════════════ */
+  #cover {
+    background: var(--red-deeper);
+    display: flex;
+  }
+
+  .cover-left {
+    width: 680px;
+    background: var(--off-white);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 80px 72px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .cover-left-top {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .brand-mark {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 8px;
+  }
+
+  .brand-diamond {
+    width: 36px;
+    height: 36px;
+    background: var(--red);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  .brand-name-en {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: var(--red);
+    text-transform: uppercase;
+  }
+
+  .cover-divider {
+    width: 60px;
+    height: 2px;
+    background: var(--gold);
+    margin: 28px 0;
+  }
+
+  .cover-title-cn {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 72px;
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+  }
+
+  .cover-subtitle {
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 22px;
+    font-weight: 300;
+    color: #555;
+    letter-spacing: 0.12em;
+    margin-top: 20px;
+  }
+
+  .cover-left-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .cover-year-block {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .cover-year {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 96px;
+    font-weight: 900;
+    color: var(--red);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .cover-year-label {
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 18px;
+    font-weight: 300;
+    color: #888;
+    letter-spacing: 0.1em;
+  }
+
+  .cover-edition {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--red-dark);
+    letter-spacing: 0.2em;
+    border-top: 1px solid #ddd;
+    padding-top: 20px;
+  }
+
+  /* Right panel */
+  .cover-right {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Geometric background pattern */
+  .cover-right-bg {
+    position: absolute;
+    inset: 0;
+    background: var(--red-deeper);
+  }
+
+  .geo-circle-large {
+    position: absolute;
+    width: 900px;
+    height: 900px;
+    border-radius: 50%;
+    border: 1px solid rgba(201, 168, 76, 0.15);
+    top: 50%;
+    left: 50%;
+    transform: translate(-40%, -50%);
+  }
+
+  .geo-circle-medium {
+    position: absolute;
+    width: 660px;
+    height: 660px;
+    border-radius: 50%;
+    border: 1px solid rgba(201, 168, 76, 0.25);
+    top: 50%;
+    left: 50%;
+    transform: translate(-40%, -50%);
+  }
+
+  .geo-circle-small {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    border: 1px solid rgba(201, 168, 76, 0.4);
+    top: 50%;
+    left: 50%;
+    transform: translate(-40%, -50%);
+  }
+
+  .geo-line-h {
+    position: absolute;
+    width: 100%;
+    height: 1px;
+    background: rgba(201, 168, 76, 0.12);
+    top: 50%;
+  }
+
+  .geo-line-v {
+    position: absolute;
+    width: 1px;
+    height: 100%;
+    background: rgba(201, 168, 76, 0.12);
+    left: 50%;
+    transform: translateX(-40%);
+  }
+
+  /* Right panel text */
+  .cover-right-content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+  }
+
+  .cover-slogan {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 42px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.9);
+    letter-spacing: 0.35em;
+    text-align: center;
+  }
+
+  .cover-slogan-en {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--gold);
+    letter-spacing: 0.5em;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .cover-gold-bar {
+    width: 80px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .cover-tagline {
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+  }
+
+  /* Corner decorations */
+  .corner-tl, .corner-br {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    z-index: 3;
+  }
+  .corner-tl { top: 40px; right: 40px; border-top: 2px solid var(--gold); border-right: 2px solid var(--gold); }
+  .corner-br { bottom: 40px; left: 40px; border-bottom: 2px solid var(--gold); border-left: 2px solid var(--gold); }
+
+  /* Left panel subtle vertical text */
+  .cover-vertical-text {
+    position: absolute;
+    right: -28px;
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 11px;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    color: #bbb;
+    white-space: nowrap;
+  }
+
+  /* ════════════════════════════════
+     SLIDE 2 — TABLE OF CONTENTS
+  ════════════════════════════════ */
+  #toc {
+    background: var(--off-white);
+    display: flex;
+  }
+
+  .toc-left {
+    width: 520px;
+    background: var(--red);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 80px 64px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .toc-left-deco-circle {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.1);
+    bottom: -100px;
+    right: -120px;
+  }
+
+  .toc-left-deco-circle2 {
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.15);
+    bottom: -40px;
+    right: -60px;
+  }
+
+  .toc-section-label {
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+  }
+
+  .toc-heading {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 64px;
+    font-weight: 900;
+    color: white;
+    line-height: 1.15;
+    letter-spacing: 0.06em;
+    margin-top: 16px;
+  }
+
+  .toc-heading-en {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 16px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.3em;
+    margin-top: 12px;
+    text-transform: uppercase;
+  }
+
+  .toc-left-bottom {
+    position: relative;
+    z-index: 2;
+  }
+
+  .toc-brand {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.9);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .toc-year-small {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.3em;
+    margin-top: 6px;
+  }
+
+  /* TOC right — entries */
+  .toc-right {
+    flex: 1;
+    padding: 80px 100px 80px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0;
+  }
+
+  .toc-chapters-label {
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    color: #bbb;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+  }
+
+  .toc-entry {
+    display: flex;
+    align-items: baseline;
+    gap: 0;
+    padding: 18px 0;
+    border-bottom: 1px solid #e5ddd4;
+    cursor: default;
+    position: relative;
+  }
+
+  .toc-entry:first-of-type { border-top: 1px solid #e5ddd4; }
+
+  .toc-entry-num {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--red);
+    letter-spacing: 0.1em;
+    width: 48px;
+    flex-shrink: 0;
+  }
+
+  .toc-entry-cn {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: 0.06em;
+    flex: 1;
+  }
+
+  .toc-entry-en {
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 12px;
+    font-weight: 300;
+    color: #aaa;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    align-self: center;
+    margin-left: 16px;
+    margin-right: auto;
+  }
+
+  .toc-entry-dot-line {
+    flex: 1;
+    height: 1px;
+    border-bottom: 1px dashed #d0c8be;
+    margin: 0 20px;
+    align-self: center;
+    max-width: 80px;
+  }
+
+  .toc-entry-page {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: #999;
+    letter-spacing: 0.05em;
+    width: 40px;
+    text-align: right;
+  }
+
+  .toc-entry-accent {
+    position: absolute;
+    left: -80px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 0;
+    background: var(--red);
+    transition: height 0.2s ease;
+  }
+
+  /* Highlight a featured entry */
+  .toc-entry.featured .toc-entry-cn { color: var(--red); }
+  .toc-entry.featured .toc-entry-accent { height: 100%; }
+
+  /* ── Controls (outside scaled element) ── */
+  #controls {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    z-index: 100;
+  }
+
+  .ctrl-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+  }
+  .ctrl-btn:hover { background: rgba(255,255,255,0.22); }
+
+  .slide-indicator {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .slide-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .slide-dot.active {
+    background: white;
+    transform: scale(1.3);
+  }
+
+  .slide-label {
+    color: rgba(255,255,255,0.5);
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    width: 160px;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<div id="stage-wrap">
+  <div id="stage">
+
+    <!-- ══ SLIDE 1: COVER ══ -->
+    <div class="slide active" id="cover" data-screen-label="01 封面">
+
+      <div class="cover-left">
+        <div class="cover-left-top">
+          <div class="brand-mark">
+            <div class="brand-diamond"></div>
+            <span class="brand-name-en">EVERLIFE</span>
+          </div>
+          <div class="cover-divider"></div>
+          <div class="cover-title-cn">管理<br>年册</div>
+          <div class="cover-subtitle">MANAGEMENT YEARBOOK</div>
+        </div>
+        <div class="cover-left-bottom">
+          <div class="cover-year-block">
+            <div class="cover-year">2026</div>
+            <div class="cover-year-label">年度</div>
+          </div>
+          <div class="cover-edition">爱未来健康产业集团 · 年度管理报告</div>
+        </div>
+        <div class="cover-vertical-text">EVERLIFE · 2026 MANAGEMENT YEARBOOK</div>
+      </div>
+
+      <div class="cover-right">
+        <div class="cover-right-bg"></div>
+        <div class="geo-circle-large"></div>
+        <div class="geo-circle-medium"></div>
+        <div class="geo-circle-small"></div>
+        <div class="geo-line-h"></div>
+        <div class="geo-line-v"></div>
+        <div class="corner-tl"></div>
+        <div class="corner-br"></div>
+        <div class="cover-right-content">
+          <div class="cover-slogan-en">Love · Life · Future</div>
+          <div class="cover-gold-bar"></div>
+          <div class="cover-slogan">爱生命，创未来</div>
+          <div class="cover-gold-bar"></div>
+          <div class="cover-tagline">2026 Annual Management Yearbook</div>
+        </div>
+      </div>
+
+    </div><!-- /cover -->
+
+    <!-- ══ SLIDE 2: TABLE OF CONTENTS ══ -->
+    <div class="slide" id="toc" data-screen-label="02 目录">
+
+      <div class="toc-left">
+        <div>
+          <div class="toc-section-label">Contents</div>
+          <div class="toc-heading">目<br>录</div>
+          <div class="toc-heading-en">Table of Contents</div>
+        </div>
+        <div class="toc-left-bottom">
+          <div class="toc-brand">EVERLIFE</div>
+          <div class="toc-year-small">2026 管理年册</div>
+        </div>
+        <div class="toc-left-deco-circle"></div>
+        <div class="toc-left-deco-circle2"></div>
+      </div>
+
+      <div class="toc-right">
+        <div class="toc-chapters-label">Chapter Index</div>
+
+        <div class="toc-entry featured">
+          <div class="toc-entry-accent"></div>
+          <div class="toc-entry-num">01</div>
+          <div class="toc-entry-cn">董事长致辞</div>
+          <div class="toc-entry-en">Chairman's Message</div>
+          <div class="toc-entry-dot-line"></div>
+          <div class="toc-entry-page">04</div>
+        </div>
+
+        <div class="toc-entry">
+          <div class="toc-entry-accent"></div>
+          <div class="toc-entry-num">02</div>
+          <div class="toc-entry-cn">集团概况</div>
+          <div class="toc-entry-en">Group Overview</div>
+          <div class="toc-entry-dot-line"></div>
+          <div class="toc-entry-page">12</div>
+        </div>
+
+        <div class="toc-entry">
+          <div class="toc-entry-accent"></div>
+          <div class="toc-entry-num">03</div>
+          <div class="toc-entry-cn">组织架构</div>
+          <div class="toc-entry-en">Organizational Structure</div>
+          <div class="toc-entry-dot-line"></div>
+          <div class="toc-entry-page">24</div>
+        </div>
+
+        <div class="toc-entry">
+          <div class="toc-entry-accent"></div>
+          <div class="toc-entry-num">04</div>
+          <div class="toc-entry-cn">年度经营业绩</div>
+          <div class="toc-entry-en">Annual Business Performance</div>
+          <div class="toc-entry-dot-line"></div>
+          <div class="toc-entry-page">38</div>
+        </div>
+
+        <div class="toc-entry">
+          <div class="toc-entry-accent"></div>
+          <div class="toc-entry-num">05</div>
+          <div class="toc-entry-cn">重大事件纪要</div>
+          <div class="toc-entry-en">Key Events</div>
+          <div class="toc-entry-dot-line"></div>
+          <div class="toc-entry-page">56</div>
+        </div>
+
+        <div class="toc-entry">
+          <div class="toc-entry-accent"></div>
+          <div class="toc-entry-num">06</div>
+          <div class="toc-entry-cn">团队与人才</div>
+          <div class="toc-entry-en">Team & Talent</div>
+          <div class="toc-entry-dot-line"></div>
+          <div class="toc-entry-page">72</div>
+        </div>
+
+        <div class="toc-entry">
+          <div class="toc-entry-accent"></div>
+          <div class="toc-entry-num">07</div>
+          <div class="toc-entry-cn">荣誉与奖项</div>
+          <div class="toc-entry-en">Honors & Awards</div>
+          <div class="toc-entry-dot-line"></div>
+          <div class="toc-entry-page">88</div>
+        </div>
+
+        <div class="toc-entry">
+          <div class="toc-entry-accent"></div>
+          <div class="toc-entry-num">08</div>
+          <div class="toc-entry-cn">2027 战略展望</div>
+          <div class="toc-entry-en">Strategic Outlook</div>
+          <div class="toc-entry-dot-line"></div>
+          <div class="toc-entry-page">100</div>
+        </div>
+
+      </div>
+
+    </div><!-- /toc -->
+
+  </div><!-- /stage -->
+</div><!-- /stage-wrap -->
+
+<!-- Controls live outside the scaled stage -->
+<div id="controls">
+  <button class="ctrl-btn" id="prev-btn" aria-label="上一页">&#8592;</button>
+  <div class="slide-indicator">
+    <div class="slide-dot active" data-idx="0"></div>
+    <div class="slide-dot" data-idx="1"></div>
+  </div>
+  <div class="slide-label" id="slide-label">01 封面</div>
+  <button class="ctrl-btn" id="next-btn" aria-label="下一页">&#8594;</button>
+</div>
+
+<script>
+  // ── Scale stage to viewport ──
+  function scaleStage() {
+    const wrap = document.getElementById('stage-wrap');
+    const stage = document.getElementById('stage');
+    const scaleX = wrap.clientWidth / 1920;
+    const scaleY = wrap.clientHeight / 1080;
+    const scale = Math.min(scaleX, scaleY);
+    const offsetX = (wrap.clientWidth - 1920 * scale) / 2;
+    const offsetY = (wrap.clientHeight - 1080 * scale) / 2;
+    stage.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(${scale})`;
+  }
+  scaleStage();
+  window.addEventListener('resize', scaleStage);
+
+  // ── Slide navigation ──
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const dots   = Array.from(document.querySelectorAll('.slide-dot'));
+  const label  = document.getElementById('slide-label');
+  let current  = 0;
+
+  function goTo(idx) {
+    slides[current].classList.remove('active');
+    dots[current].classList.remove('active');
+    current = (idx + slides.length) % slides.length;
+    slides[current].classList.add('active');
+    dots[current].classList.add('active');
+    label.textContent = slides[current].dataset.screenLabel || '';
+    window.postMessage({ slideIndexChanged: current + 1 }, '*');
+  }
+
+  document.getElementById('prev-btn').addEventListener('click', () => goTo(current - 1));
+  document.getElementById('next-btn').addEventListener('click', () => goTo(current + 1));
+  dots.forEach(d => d.addEventListener('click', () => goTo(+d.dataset.idx)));
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') goTo(current + 1);
+    if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   goTo(current - 1);
+  });
+</script>
+</body>
+</html>
